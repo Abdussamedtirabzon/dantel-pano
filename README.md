@@ -1,4 +1,10 @@
-# Dantel Pano
+<img width="1920" height="1079" alt="dantelpano" src="https://github.com/user-attachments/assets/7597d044-ac74-41d6-ab17-567b0a8c950a" /><img width="1920" height="1079" alt="dantelpano" src="https://github.com/user-attachments/assets/b40bc17f-7ebb-4763-a454-92eeff894a5c" /># Dantel Pano
+![Uploading dantel-pano.png…]()
+<img width="1920" height="1079" alt="dantelpano" src="https://github.com/user-attachments/assets/410e73be-70ee-446d-89ed-0ea3f1ca8f90" />
+
+
+https://github.com/user-attachments/assets/73592507-c8f3-4e90-a834-d86b6c9b246d
+
 
 KDE Plasma 6 için ekranın üstünde duran, tutup çekilebilen dantel süsü ve pano kartları.
 *A draggable lace overlay with clipboard cards for KDE Plasma 6 (Wayland).*
