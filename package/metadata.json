@@ -1,0 +1,18 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0",
+  "KPlugin": {
+    "Id": "local.dantelpano",
+    "Name": "Dantel Pano",
+    "Description": "Dantel süslemeli resim ve yazı panosu",
+    "Icon": "preferences-desktop-wallpaper",
+    "Category": "Appearance",
+    "Version": "6.0",
+    "License": "MIT",
+    "Authors": [
+      {
+        "Name": "abdussamed"
+      }
+    ]
+  }
+}
