@@ -53,6 +53,6 @@ if printf '%s\n' "$t" | grep -q '^text/uri-list'; then
 fi
 if printf '%s\n' "$t" | grep -qE '^(text/plain|UTF8_STRING|STRING|TEXT)'; then
     wl-paste --no-newline --type text > "$r/new" || exit 0
-    save txt || exit 0
+    [ -s "$r/new" ] || exit 0; save txt || exit 0
     printf 'TXT\n%s\n' "$f"; head -c 1500 "$f"
 fi
