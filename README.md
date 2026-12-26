@@ -33,7 +33,7 @@ Sonra masaüstüne **Dantel Pano** bileşenini ekleyin.
 `sh build.sh` gölgelendiricileri yeniden derler (`qt6-qtshadertools-devel` gerekir).
 
 ## Gizlilik
-Pano geçmişi yalnızca oturum süresince `$XDG_RUNTIME_DIR` içinde tutulur. Parola yöneticisinin
+Pano geçmişi `~/.local/share/dantelpano` klasöründe saklanır (en fazla 30 öğe). Parola yöneticisinin
 “gizli” işaretlediği içerik gösterilmez; başka yerden kopyalanan parolalar ekranda görünebilir.
 
 ## Lisans

@@ -19,6 +19,9 @@ PlasmoidItem {
 
     ListModel { id: history }
     property bool touching: false
+    property bool loaded: false
+    Component.onCompleted: sh.connectSource(cmd + " list")     // kayıtlı geçmişi yükle
+    function clearAll() { history.clear(); sh.connectSource(cmd + " clear") }
     Plasmoid.contextualActions: [
         PlasmaCore.Action { text: root.cfg.onTop ? "Danteli masaüstüne al" : "Danteli uygulamaların üstünde göster"; onTriggered: root.flip("onTop") }
     ]
@@ -29,6 +32,15 @@ PlasmoidItem {
         engine: "executable"
         onNewData: (source, data) => {
             disconnectSource(source)
+            if (source === root.cmd + " list") {
+                for (const rec of data.stdout.split("\x1e")) {
+                    const i = rec.indexOf("\n"), j = rec.indexOf("\n", i + 1)
+                    if (j > 0) history.append({ kind: rec.slice(0, i), src: rec.slice(i + 1, j), value: rec.slice(j + 1) })
+                }
+                if (history.count) root.last = history.get(0).src
+                root.loaded = true
+                return
+            }
             const out = data.stdout, a = out.indexOf("\n"), b = out.indexOf("\n", a + 1)
             const kind = out.slice(0, a), src = out.slice(a + 1, b), value = out.slice(b + 1)
             if (kind === "NOTOOL") root.status = "wl-clipboard kurulu değil"
@@ -45,7 +57,7 @@ PlasmoidItem {
     }
     Timer {
         interval: 1200; repeat: true; triggeredOnStart: true
-        running: root.cfg.followClip
+        running: root.cfg.followClip && root.loaded
         onTriggered: sh.connectSource(root.cmd)
     }
 
@@ -224,7 +236,7 @@ PlasmoidItem {
             PC3.Button { text: root.cfg.panoHidden ? "Göster" : "Gizle"; onClicked: root.flip("panoHidden") }
             PC3.Button { text: root.cfg.underLace ? "Dantelin üstüne al" : "Dantelin altına sakla"; onClicked: root.flip("underLace") }
             PC3.Button { text: root.cfg.followClip ? "Kendi yazıma dön" : "Kopyaları göster"; onClicked: root.flip("followClip") }
-            PC3.Button { text: "Geçmişi temizle"; visible: root.cfg.followClip; onClicked: history.clear() }
+            PC3.Button { text: "Geçmişi temizle"; visible: root.cfg.followClip; onClicked: root.clearAll() }
         }
     }
         }
